@@ -1,10 +1,11 @@
-# The apps directory on the home page. Add an app = add one block here.
+# The apps on the home page. Add an app = add one block here.
 #   name:        display name
 #   host:        its address under shipd.fyi (no https://)
 #   description: one plain line on what it does, and who it is for
 #   status:      live | soon
+# Slab has its own section in layouts/index.html; every other app is listed below it.
 apps:
   - name: "Slab"
     host: "slab.shipd.fyi"
-    description: "Build a small database app — tables, forms and an API — in your browser, and share it with your team."
+    description: "An online database your team shapes itself: tables, forms and an API, in the browser."
     status: "live"

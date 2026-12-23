@@ -1,0 +1,4 @@
+{{- /* One contact line for the policy pages; the address lives once, in hugo.yaml. */ -}}
+{{- $email := site.Params.contactEmail -}}
+{{- if not $email }}{{ errorf "params.contactEmail is not set in hugo.yaml" }}{{ end -}}
+<p>{{ .Get 0 }} <a href="mailto:{{ $email }}">{{ $email }}</a></p>

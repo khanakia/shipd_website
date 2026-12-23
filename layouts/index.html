@@ -1,61 +1,90 @@
 {{ define "main" }}
 {{ $apps := hugo.Data.apps.apps }}
+{{ $slabHost := "slab.shipd.fyi" }}
+{{ $slabURL := printf "https://%s/" $slabHost }}
+{{ $others := where $apps "host" "!=" $slabHost }}
 {{ $authHost := .Site.Params.authHost }}
-{{ $slab := index (where $apps "host" "slab.shipd.fyi") 0 }}
-{{ $wrap := "mx-auto max-w-6xl px-6" }}
+{{ $email := .Site.Params.contactEmail }}
+{{ $wrap := "mx-auto max-w-6xl px-5 sm:px-8" }}
+{{ $boat := "ml-auto w-36 sm:w-52 md:w-72 lg:w-80" }}
 
-<section class="pt-24 pb-16 md:pt-32 md:pb-20">
-  <div class="{{ $wrap }} grid md:grid-cols-12 gap-8 md:gap-16 items-end">
-    <h1 class="md:col-span-7 min-w-0 text-[clamp(2.75rem,6vw+1rem,5rem)] leading-[0.98] tracking-[-0.035em] font-bold m-0 break-anywhere">We <span class="text-signal">ship</span><br>apps.</h1>
-    <div class="md:col-span-5 min-w-0">
-      <p class="text-mist text-lg m-0 mb-6 max-w-md">{{ .Site.Params.intro }}</p>
-      <div class="flex gap-3 flex-wrap">
-        <a class="inline-flex items-center rounded-full bg-signal text-on-signal border border-signal px-6 py-3 text-[0.9375rem] font-semibold whitespace-nowrap no-underline hover:bg-signal-bright active:translate-y-px transition" href="https://{{ $slab.host }}/">Get Slab</a>
-        <a class="inline-flex items-center rounded-full bg-transparent text-fog border border-line px-6 py-3 text-[0.9375rem] font-semibold whitespace-nowrap no-underline hover:border-mist active:translate-y-px transition" href="#apps">Browse the apps</a>
-      </div>
-    </div>
+<section class="{{ $wrap }} grid items-end gap-x-12 pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:pt-20">
+  <div class="min-w-0 pb-10 md:pb-24">
+    <h1 class="m-0 font-display text-[clamp(2.5rem,5vw+1rem,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em]">shipd builds web apps for teams.</h1>
+    <p class="m-0 mt-6 max-w-[34rem] text-xl text-mist">The first one is live. Slab is an online database your team shapes itself, with forms to fill it and an API to read it.</p>
+    <a class="btn mt-8" href="{{ $slabURL }}">Open Slab</a>
   </div>
+  <div class="{{ $boat }}">{{ partial "boat.html" . }}</div>
 </section>
 
-<section class="pb-20" aria-label="Featured app">
-  <div class="{{ $wrap }}">
-    <a href="https://{{ $slab.host }}/" class="group block rounded-3xl border border-line bg-panel px-8 py-10 md:px-12 md:py-14 no-underline text-fog hover:border-signal transition-colors">
-      <div class="flex items-start justify-between gap-6 flex-wrap">
-        <div class="min-w-0">
-          <p class="m-0 mb-3 font-mono text-xs text-signal break-anywhere">{{ $slab.host }}</p>
-          <h2 class="text-[clamp(2.25rem,5vw,3.75rem)] leading-none tracking-[-0.03em] font-bold m-0 mb-4">Slab</h2>
-          <p class="m-0 text-mist text-lg max-w-xl">Build a small database app — tables, forms and an API — in your browser, and share it with your team.</p>
+<section class="border-t border-mist/50 bg-sea" id="slab" aria-labelledby="slab-title">
+  <div class="{{ $wrap }} relative pb-20 pt-14 md:pb-28 md:pt-20">
+    <div class="pointer-events-none absolute right-8 top-0 hidden lg:block" aria-hidden="true"><div class="{{ $boat }} reflection">{{ partial "boat.html" . }}</div></div>
+
+    <div class="relative max-w-[38rem]">
+      <h2 id="slab-title" class="m-0 font-display text-[clamp(2rem,3vw+1rem,3.25rem)] font-bold leading-[1.05] tracking-[-0.025em]">Slab, for the list that outgrew its spreadsheet</h2>
+      <p class="m-0 mt-5 text-lg text-mist">Stock, issues, suppliers, job applications: once several people edit the same sheet, columns drift and rows get overwritten. In Slab you describe your tables once. Every row then follows the same rules, and rows can point to rows in other tables.</p>
+    </div>
+
+    <figure class="relative m-0 mt-10 md:mt-14">
+      <picture>
+        <source media="(max-width: 640px)" srcset="/img/slab-grid-phone.webp" width="760" height="620">
+        <img src="/img/slab-grid.webp" width="1440" height="900" class="block h-auto w-full rounded-lg border border-line" alt="A Slab project with its tables listed on the left and the Issues table open: rows with project, type, summary and status, a search box, filters, and totals at the bottom.">
+      </picture>
+      <figcaption class="mt-3 text-[0.9375rem] text-mist">An issue tracker made in Slab, with sample data.</figcaption>
+    </figure>
+
+    <div class="mt-16 grid gap-x-14 gap-y-14 md:mt-24 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div class="min-w-0">
+        <h3 class="m-0 text-2xl font-semibold leading-snug">Fill it with a form</h3>
+        <p class="m-0 mt-2 mb-6 text-mist">Every table comes with a form that checks each field before it saves.</p>
+        <img src="/img/slab-form.webp" width="600" height="640" loading="lazy" class="block h-auto w-full rounded-lg border border-line" alt="A Slab form for a new office, with fields for workspace, name, city, country, location, phone, opening date and desks.">
+      </div>
+      <div class="flex min-w-0 flex-col gap-14">
+        <div>
+          <h3 class="m-0 text-2xl font-semibold leading-snug">See it as a board, a calendar or a chart</h3>
+          <p class="m-0 mt-2 mb-6 text-mist">The same rows, laid out for the question you have.</p>
+          <img src="/img/slab-board.webp" width="1070" height="640" loading="lazy" class="block h-auto w-full rounded-lg border border-line" alt="The same issues as a board in Slab, in columns by status: todo, in progress and review.">
         </div>
-        <span class="inline-flex items-center gap-2 rounded-full bg-signal text-on-signal px-5 py-2.5 text-[0.9375rem] font-semibold whitespace-nowrap group-hover:bg-signal-bright transition-colors">Open Slab <span aria-hidden="true">↗</span></span>
+        <div>
+          <h3 class="m-0 text-2xl font-semibold leading-snug">Read it from your own code</h3>
+          <p class="m-0 mt-2 mb-5 text-mist">Each table has an address in the project's API. Make a token and call it.</p>
+          <pre class="m-0 overflow-x-auto rounded-lg border border-line bg-night p-4 font-mono text-sm leading-relaxed text-fog" tabindex="0" aria-label="Example API request"><code>curl https://{{ $slabHost }}/w/sales/crm/api/v1/t/notes \
+  -H "Authorization: Bearer $SLAB_TOKEN"</code></pre>
+        </div>
       </div>
-      <div class="flex items-center gap-2 mt-10 text-live text-[0.9375rem] font-medium">
-        <span class="w-2 h-2 rounded-full bg-live shrink-0" aria-hidden="true"></span> Live now
-      </div>
-    </a>
-  </div>
-</section>
+    </div>
 
-<section class="border-t border-line py-16" id="apps" aria-label="All apps">
-  <div class="{{ $wrap }}">
-    <h2 class="text-[clamp(1.375rem,1.5vw+1rem,1.75rem)] tracking-tight font-semibold m-0 mb-1">The apps</h2>
-    <p class="text-dim m-0 mb-10 max-w-xl">Published one by one under shipd.fyi. This list grows as each app launches.</p>
-    <div class="border-t border-line">
-      {{ range $apps }}
-      {{ partial "app-card.html" . }}
-      {{ end }}
-      <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 items-baseline py-6 px-1 border-b border-dashed border-line min-w-0">
-        <span class="text-[1.375rem] font-semibold tracking-tight text-dim min-w-0">More apps coming</span>
-        <span class="font-mono text-xs text-dim break-anywhere">*.shipd.fyi</span>
-      </div>
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-x-12 gap-y-6 border-t border-line pt-8 md:mt-20">
+      <p class="m-0 max-w-[36rem] text-mist">Work happens in a shared workspace: you invite people, and each project decides what they may see and change. You can export a whole project whenever you like.</p>
+      <a class="btn" href="{{ $slabURL }}">Open Slab</a>
     </div>
   </div>
 </section>
 
-<section class="border-t border-line py-10" aria-label="Accounts">
-  <div class="{{ $wrap }} flex flex-wrap items-baseline gap-x-4 gap-y-1">
-    <p class="m-0 text-mist text-[0.9375rem]">One account for every app —</p>
-    <a href="https://{{ $authHost }}/" class="font-mono text-xs text-signal break-anywhere hover:text-signal-bright transition-colors">{{ $authHost }}</a>
-    <p class="m-0 text-dim text-[0.9375rem]">sign in once, use them all.</p>
+<section class="{{ $wrap }} py-16 md:py-24" id="apps" aria-labelledby="apps-title">
+  <h2 id="apps-title" class="m-0 font-display text-[clamp(1.5rem,2vw+1rem,2.25rem)] font-bold leading-tight tracking-tight">{{ if $others }}More apps{{ else }}More apps are being built{{ end }}</h2>
+  {{ if $others }}
+  <ul class="m-0 mt-8 list-none p-0">{{ range $others }}{{ partial "app-card.html" . }}{{ end }}</ul>
+  {{ else }}
+  <p class="m-0 mt-3 max-w-[38rem] text-lg text-mist">Each one gets its own address under shipd.fyi and is listed here on the day it opens.</p>
+  {{ end }}
+</section>
+
+<section class="border-t border-line" id="sign-in" aria-labelledby="sign-in-title">
+  <div class="{{ $wrap }} grid gap-x-16 gap-y-8 py-16 md:grid-cols-2 md:py-24">
+    <div>
+      <h2 id="sign-in-title" class="m-0 font-display text-[clamp(1.5rem,2vw+1rem,2.25rem)] font-bold leading-tight tracking-tight">Sign in with Google</h2>
+      <p class="m-0 mt-4 max-w-[34rem] text-mist">There is no new password to make. Google tells us your name, email address and profile picture, and we use them only to sign you in and show who you are. We cannot see your mail, files or contacts. The <a class="link" href="/privacy/">privacy policy</a> has the details.</p>
+    </div>
+    <dl class="m-0">
+      <dt class="font-semibold"><a class="link" href="{{ $slabURL }}login">Sign in to Slab</a></dt>
+      <dd class="m-0 mt-1 text-mist">Open to anyone with a Google account.</dd>
+      <dt class="mt-6 font-semibold"><a class="link" href="https://{{ $authHost }}/">Sign in to shipd</a></dt>
+      <dd class="m-0 mt-1 text-mist">For people invited to a shipd app. It lists the apps you may open.</dd>
+      <dt class="mt-6 font-semibold">Need help?</dt>
+      <dd class="m-0 mt-1 text-mist">Write to <a class="link" href="mailto:{{ $email }}">{{ $email }}</a>.</dd>
+    </dl>
   </div>
 </section>
 {{ end }}

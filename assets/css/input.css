@@ -1,33 +1,61 @@
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 */
+/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: custom harbour (dark paper · expanded grotesque · amber accent) · enrichment: hand-built SVG, the logo's boat on a waterline · nav: N9 edge-aligned · footer: Ft2 single line · stack: Tailwind v4 utilities */
 @import "tailwindcss";
 
-/* Hallmark · genre: modern-minimal · macrostructure: Map/Diagram · theme: custom harbour (dark paper · warm amber accent · geometric sans) · enrichment: hand-built hub diagram · nav: N5 floating pill · footer: Ft5 statement · stack: Tailwind v4 utilities */
+@font-face {
+  font-family: "Archivo Display";
+  src: url("/fonts/archivo-display.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Text";
+  src: url("/fonts/archivo-text.woff2") format("woff2");
+  font-weight: 400 650;
+  font-display: swap;
+}
+
 @theme {
   --color-night: oklch(15% 0.028 252);
-  --color-panel: oklch(19% 0.03 252);
-  --color-raised: oklch(23% 0.032 252);
+  --color-sea: oklch(20% 0.036 248);
   --color-fog: oklch(94% 0.012 250);
-  --color-mist: oklch(73% 0.02 250);
-  --color-dim: oklch(55% 0.022 250);
-  --color-line: oklch(30% 0.03 252);
-  --color-signal: oklch(79% 0.145 78);
-  --color-signal-bright: oklch(84% 0.13 80);
+  --color-mist: oklch(77% 0.02 250);
+  --color-line: oklch(33% 0.035 250);
+  --color-signal: oklch(82% 0.145 82);
+  --color-signal-bright: oklch(87% 0.13 84);
   --color-on-signal: oklch(20% 0.04 80);
-  --color-live: oklch(76% 0.14 158);
-  --font-sans: ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Archivo Display", "Arial Black", ui-sans-serif, sans-serif;
+  --font-sans: "Archivo Text", ui-sans-serif, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-html, body { overflow-x: clip; }
+html { overflow-x: clip; background: var(--color-night); scroll-behavior: smooth; }
+body { overflow-x: clip; }
 
-body {
-  background:
-    radial-gradient(60rem 34rem at 85% -10%, oklch(79% 0.145 78 / 0.10), transparent 60%),
-    radial-gradient(50rem 30rem at -10% 30%, oklch(45% 0.09 250 / 0.18), transparent 55%),
-    var(--color-night);
-}
+h1, h2, h3 { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
 
+:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--color-signal); color: var(--color-on-signal); }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 1ms !important; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center min-h-12 rounded-md bg-signal px-6 font-semibold text-on-signal no-underline whitespace-nowrap transition-colors hover:bg-signal-bright active:translate-y-px;
+  }
+  .link { @apply text-fog underline decoration-line underline-offset-4 transition-colors hover:decoration-signal; }
+
+  /* The reflection of the boat fades out below the waterline. */
+  .reflection { transform: scaleY(-1); opacity: .22; mask-image: linear-gradient(to top, black, transparent 60%); }
+
+  /* Privacy and terms: written in markdown, so styled by element. */
+  .prose-page {
+    h1 { @apply font-display font-bold text-[clamp(2rem,4vw+1rem,3.25rem)] leading-[1.05] tracking-tight mb-8; }
+    h2 { @apply text-fog text-xl font-semibold mt-10 mb-2; }
+    p { @apply text-mist mb-4; }
+    a { @apply text-fog underline decoration-line underline-offset-4 transition-colors hover:decoration-signal; }
+  }
 }

@@ -1,4 +1,5 @@
 [
-  { "date": "2026-12-09", "macrostructure": "Map/Diagram", "theme": "custom harbour", "enrichment": "hand-built SVG hub diagram", "brief": "shipd.fyi v2 · dark redesign after v1 rejected, Slab added, sail logo" },
-  { "date": "2026-12-09", "macrostructure": "Ecosystem Index", "theme": "Quiet", "enrichment": "none", "brief": "shipd.fyi · multi-app landing with central auth at id.shipd.fyi" }
+  {"date": "2026-12-23", "macrostructure": "Workbench", "theme": "custom", "theme_axes": "dark / geometric-sans (expanded) / warm", "enrichment": "hand-built SVG, logo boat on a waterline", "brief": "shipd.fyi v3 · final homepage with real Slab screenshots, terms page"},
+  {"date": "2026-12-09", "macrostructure": "Map/Diagram", "theme": "custom harbour", "enrichment": "hand-built SVG hub diagram", "brief": "shipd.fyi v2 · dark redesign after v1 rejected, Slab added, sail logo"},
+  {"date": "2026-12-09", "macrostructure": "Ecosystem Index", "theme": "Quiet", "enrichment": "none", "brief": "shipd.fyi · multi-app landing with central auth at id.shipd.fyi"}
 ]

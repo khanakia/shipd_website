@@ -1,12 +1,14 @@
 baseURL: https://shipd.fyi/
-languageCode: en
-title: shipd.fyi
+locale: en
+title: shipd
 
 disableKinds:
   - taxonomy
   - term
 
 params:
-  tagline: "Every app we ship, one front door."
-  intro: "shipd is where we publish our software. We build apps, launch them one by one under shipd.fyi, and sell them — Slab cloud is live now, and more apps are on the way."
+  # Used as the meta description where a page has none of its own.
+  intro: "shipd builds web apps for teams and publishes them under shipd.fyi. The first is Slab, an online database with forms and an API."
   authHost: id.shipd.fyi
+  # The public support address, shown on the home, privacy and terms pages and in the footer.
+  contactEmail: khanakia@gmail.com
