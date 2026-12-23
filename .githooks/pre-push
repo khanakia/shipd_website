@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Before a push: every commit about to leave (message and added lines) passes
+# the names guard, also when it was made without the commit hooks.
+set -euo pipefail
+dir=$(cd "$(dirname "$0")" && pwd)
+zero=0000000000000000000000000000000000000000
+while read -r _ local_sha _ remote_sha; do
+	[ "$local_sha" = "$zero" ] && continue
+	# A new branch checks the commits no remote branch has yet.
+	if [ "$remote_sha" = "$zero" ]; then range=("$local_sha" --not --remotes); else range=("$remote_sha..$local_sha"); fi
+	{ git log --no-color --format=%B "${range[@]}"; git log -p --no-color --format= "${range[@]}" | grep -a -E '^\+' || true; } | "$dir/names-guard.sh"
+done

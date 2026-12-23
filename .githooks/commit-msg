@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# The commit message passes the names guard too.
+exec "$(dirname "$0")/names-guard.sh" < "$1"

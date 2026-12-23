@@ -4,8 +4,10 @@
   "version": "0.1.0",
   "description": "shipd.fyi landing page (Hugo + Tailwind CSS)",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "build:css": "tailwindcss -i assets/css/input.css -o static/css/main.css --minify",
-    "watch:css": "tailwindcss -i assets/css/input.css -o static/css/main.css --watch"
+    "watch:css": "tailwindcss -i assets/css/input.css -o static/css/main.css --watch",
+    "test:hooks": ".githooks/names-guard_test.sh"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",

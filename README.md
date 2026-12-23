@@ -11,7 +11,7 @@ It is a Hugo site (no theme, no JavaScript) deployed to GitHub Pages.
 Styling is Tailwind CSS v4 (utilities in the layouts; theme tokens in `@theme` in `assets/css/input.css`). The built stylesheet is committed at `static/css/main.css`, so plain `hugo server` works as-is; rebuild it after editing `assets/css/input.css` or any class in `layouts/`:
 
 ```bash
-npm install        # once
+npm install        # once; also turns on the git hooks
 npm run build:css  # tailwindcss -> static/css/main.css (minified)
 hugo server -D
 # open http://localhost:1313/
@@ -24,6 +24,8 @@ Build the production site into `public/`:
 ```bash
 hugo --gc --minify
 ```
+
+`npm install` also turns on the git hooks in `.githooks/`. This repository is public, so they refuse a commit or push that holds a private name, an IP address, a local or server path, or a secret (gitleaks, when installed). The private names are read from `~/.config/names-guard/terms.txt` on your machine and are never stored here; without that file only the other checks run. `npm run test:hooks` tests them.
 
 ## Add an app
 
